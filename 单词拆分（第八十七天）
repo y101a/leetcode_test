@@ -1,0 +1,16 @@
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        n=len(s)
+        dp=[0]*(n+1)
+        dp[0]=1#注意首位要写1，因为首位代表切分的第一个字符串是空串，而空串一定是可以被切分的
+        for i in range(1,n+1):
+            for j in range(i):
+                if s[j:i] in wordDict and dp[j]==1:#这里注意要判断dp[j]是否等于1，即判断s[0:j]是否已被切分，防止同一字符被两段重复占用
+                    dp[i]=1#这里注意是dp[i]置1
+                    break
+        if dp[n]==1:
+            return True
+        else:
+            return False
+#这道题的难点就在于对s的切分，采用dp表来记录s各个位置是否可以被切分，可以被切分的地方置1，然后继续遍历如果直到最后的结果也置为1则可以拼接
+#代码逻辑并不难，难的点在于对于dp的记录是否明确
