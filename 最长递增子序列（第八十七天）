@@ -1,0 +1,25 @@
+class Solution:
+    def lengthOfLIS(self, nums: list[int]) -> int:
+        n=len(nums)
+        dp=[1]*(n)#注意这里最小应该写1而不是0
+        for i in range(n):#dp[i]表示以nums[i]结尾的最长递增子序列
+            for j in range(i):
+                if nums[j]<nums[i]:
+                    dp[i]=max(dp[i],dp[j]+1)#检查i前面的位置取出最大的值
+        return max(dp)
+#与前面的动态规划采用相同的原理，利用dp表保存到i为止的每个位置的最长递增子序列，遍历数组最后取出dp中最大的数即是答案
+#这道题使用动态规划所占用时间要多于贪心算法，但是面试室仍建议先试用动态规划解决，之后可以提出优化方案
+
+import bisect
+
+class Solution:
+    def lengthOfLIS(self, nums: list[int]) -> int:
+        tails = []#tails[k] = 所有长度为 k+1 的递增子序列中，最小的那个结尾值。
+        for x in nums:
+            pos = bisect.bisect_left(tails, x)   # 第一个 >= x 的位置,这是一个二分查找函数返回的是数组下标
+            if pos == len(tails):
+                tails.append(x)
+            else:
+                tails[pos] = x
+        return len(tails)
+#通过贪心算法和二分查找将时间复杂度优化为O(nlogn),tails只记录最小值:结尾越小，后面越容易接上新元素
