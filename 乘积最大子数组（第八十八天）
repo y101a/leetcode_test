@@ -1,0 +1,15 @@
+class Solution:
+    def maxProduct(self, nums: list[int]) -> int:
+        n=len(nums)
+        maxdp=[0]*n
+        mindp=[0]*n
+        maxdp[0]=mindp[0]=nums[0]
+        ans=nums[0]
+        for i in range(1,n):
+            x=nums[i]
+            maxdp[i]=max(x,maxdp[i-1]*x,mindp[i-1]*x)
+            mindp[i]=min(x,mindp[i-1]*x,maxdp[i-1]*x)
+            ans=max(ans,maxdp[i])
+        return ans
+#这道题仍使用dp动态规划，但要注意数组中存在负数，因此不能只记录最大值，还要记录最小值，因此设立两个dp表
+#对于dp表的更新逻辑很简单，遍历数组然后分别比较本身与maxdp,mindp乘积的结果，将最大或最小值填入数组中最后得出结果
