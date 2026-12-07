@@ -1,0 +1,15 @@
+class Solution:
+    def canPartition(self, nums: list[int]) -> bool:
+        total=sum(nums)
+        if total%2!=0:
+            return False
+        target=total//2#总和除二计算是否是奇数，奇数则无法拆分
+        dp=[False]*(target+1)
+        dp[0]=True
+        for num in nums:
+            for j in range(target,num-1,-1):#倒序计算防止前面刚修改的值之后又反复被加导致错误
+                if dp[j-num]:
+                    dp[j]=True
+        return dp[target]
+#这道题不能使用贪心算法实现，因为对于target可能会有无效值插入导致最后无法满足target,使用dp布尔数组，每个位置的下标表示对应值能否被凑出来
+#这道题的难点在于如何找到恰好满足结果的数，并且不被无关数据影响，通过ai帮助完成
