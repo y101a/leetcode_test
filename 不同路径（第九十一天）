@@ -1,0 +1,13 @@
+class Solution:
+    def uniquePaths(self, m: int, n: int) -> int:
+        dp=[[0]*n for _ in range(m)]#所有位置的值置为0
+        dp[0][0]=1#起点置为1
+        for i in range(m):
+            for j in range(n):
+                if i+1<m:
+                    dp[i+1][j]+=dp[i][j]
+                if j+1<n:
+                    dp[i][j+1]+=dp[i][j] 
+        return dp[m-1][n-1]
+#这道多维动态规划的问题只需要记录每一个经过所记录的最大次数，从起点开始不断扩散直到传递到左下角就能得到结果
+#这道题不需要考虑路径重复的问题，因为所有位置只做一次转移，因此可以直接从起点开始计算，不需要倒推
