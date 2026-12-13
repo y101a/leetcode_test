@@ -1,0 +1,16 @@
+class Solution:
+    def minPathSum(self, grid: list[list[int]]) -> int:
+        m=len(grid)
+        n=len(grid[0])
+        dp=[[0]*n for _ in range(m)]
+        dp[0][0]=grid[0][0]
+        for i in range(1,n):
+            dp[0][i]=grid[0][i]+dp[0][i-1]#注意这里取出的是列因此是从1到n
+        for j in range(1,m):#这里取出的是行因此范围是从1到m
+            dp[j][0]=grid[j][0]+dp[j-1][0]#这里要注意dp的第一列和第一行是累加值，不能只加grid还要加上上一个dp的值
+        for row in range(1,m):
+            for col in range(1,n):
+                dp[row][col]=min(dp[row-1][col]+grid[row][col],dp[row][col-1]+grid[row][col])#比较最小值要记得加上原来数组的值
+        return dp[m-1][n-1]
+#求最小路径和问题可以直接从起点开始计算而不需要考虑重复路径计算，因为一个位置的最小值只需要考虑他的上面和左边两个位置，比较取最小值即可
+#这道题与之前的不同路径题解法基本相同，区别在于要比较两个数取出最小值
