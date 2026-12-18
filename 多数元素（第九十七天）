@@ -1,0 +1,26 @@
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        n=len(nums)
+        cnt={}
+        for i in nums:
+            cnt[i]=cnt.get(i,0)+1
+            if cnt[i]>n//2:
+                return i
+#暴力遍历法，通过遍历数组将每个数字出现的次数记录在哈希表中，进而比较出多数元素，但是这种方法并不是最优算法
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        candidate=0#记录最终结果
+        count=0#记录那个数字出现的次数多
+        for i in nums:
+            if i!=candidate:
+                if count==0:
+                    candidate=i
+                    count+=1
+                else:
+                    count-=1
+            else:
+                count+=1
+        return candidate
+#通过摩尔投票的方法可以将空间复杂度优化到常数级，整体思路是遇到两个不同的数字就互相抵消，如果遇到相同数字就增加count
+#如果多数元素的数量超过数组长度的一半那么通过摩尔投票最终记录下来的结果一定是多数元素
