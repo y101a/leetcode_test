@@ -1,0 +1,21 @@
+class Solution:
+    def sortColors(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        n=len(nums)
+        left=0
+        right=n-1
+        i=0
+        while i<=right:
+            if nums[i]==0:
+                nums[left],nums[i]=nums[i],nums[left]#不需要额外创建一个交换函数，可以直接通过元组进行交换
+                left+=1
+                i+=1
+            elif nums[i]==2:
+                nums[right],nums[i]=nums[i],nums[right]
+                right-=1#这里不用i+=1因为与后面的数交换完之后的数没有做检查，而前面的数一定为0或1
+            else:
+                i+=1
+#这道题我的想法是遍历数组遇到0后就与数组前面的数交换，遇到2就与数组后面的数交换，交换后的两端的数将不再遍历和交换直到遍历完数组所有值
+#这道题整体思路没有问题，唯一问题是实现代码的一些逻辑问题
