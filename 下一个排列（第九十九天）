@@ -1,0 +1,21 @@
+class Solution:
+    def nextPermutation(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        n=len(nums)
+        i=n-2
+        while i>=0 and nums[i]>=nums[i+1]:#检查是否有降序部分
+            i-=1
+        if i>=0:#如果有则进行交换
+            j=n-1
+            while nums[j]<=nums[i]:
+                j-=1
+            nums[j],nums[i]=nums[i],nums[j]
+        left,right=i+1,n-1#这里将后续数组元素全部反转采用双变量两两交换策略，可以降低算法的空间复杂度，不能使用排序算法
+        while left<=right:
+            nums[left],nums[right]=nums[right],nums[left]
+            left+=1
+            right-=1
+#这道题对于题目的理解有问题，因为没有理解下一个排列的具体规则，应该是每一个元素当数组头元素时其余元素按照各种顺序进行一次排列
+#这道题除去起一个元素外，倒序检查其余元素是否按照升序排列，如果存在第一个降序则交换如果一直没有出现则更改数组的头元素，并且将后面的所有元素进行两两交换
