@@ -1,0 +1,17 @@
+class Solution:
+    def findDuplicate(self, nums: list[int]) -> int:
+        slow,fast=0,0#通过快慢指针找到链表的入环口
+        while True:#先让快慢指针相遇
+            slow=nums[slow]
+            fast=nums[nums[fast]]
+            if slow==fast:
+                break
+        slow=0
+        while slow!=fast:#相遇后让慢指针回到起点此后两指针均一次走一格直到二者相遇
+            slow=nums[slow]
+            fast=nums[fast]
+            if slow==fast:
+                break
+        return slow
+#代码并不复杂，难点在于能否将数组结构视为有环链表，将题目转化为判断有环链表的入环口在哪里的经典问题
+#将数组看做链表，关键在于将数组元素看做下一个指向的数组下标，必须的条件有只有一个重复元素并且数组中的元素范围是[1，n]，数组第一个元素绝对不能为0否则无法跳向后续节点
