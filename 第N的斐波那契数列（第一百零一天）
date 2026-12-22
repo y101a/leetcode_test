@@ -1,0 +1,31 @@
+class Solution:
+    def tribonacci(self, n: int) -> int:
+        a,b,c=0,1,1
+        count=3
+        i=n
+        for i in range(3,n+1):
+            if i%count==0:
+                a=a+b+c
+                i-=1
+            elif i%count==1:
+                b=a+b+c
+                i-=1
+            else:
+                c=a+b+c
+                i-=1
+        if n%count==0:
+            return a
+        elif n%count==1:
+            return b
+        else:
+            return c
+#本题使用斐波那契经典问题，通过三个变量循环记录结果就可以计算Tn的大小,没有什么思路问题
+
+
+class Solution:
+    def tribonacci(self, n: int) -> int:
+        a, b, c = 0, 1, 1
+        for _ in range(n):
+            a, b, c = b, c, a + b + c
+        return a
+#标准答案，时间复杂度空间复杂度都差不多但是代码更为简洁
