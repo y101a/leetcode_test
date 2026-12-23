@@ -1,0 +1,18 @@
+class Solution:
+    def minCostClimbingStairs(self, cost: list[int]) -> int:
+        n=len(cost)
+        dp=[0]*n
+        dp[0]=cost[0]#注意数组名是cost而不是list
+        dp[1]=cost[1]
+        for i in range(2,n):
+            dp[i]=min(dp[i-1]+cost[i],dp[i-2]+cost[i])
+        return min(dp[n-1],dp[n-2])#最后返回要进行结果比较因为可能走一步或两步
+#这道题使用经典动态规划解法，记录数组每一个位置的最小花费就可以算出最后的结果，但是算法的空间复杂度仍然可以进行优化，改为常数级变量
+
+class Solution:
+    def minCostClimbingStairs(self, cost: list[int]) -> int:
+        a, b = cost[0], cost[1]
+        for i in range(2, len(cost)):
+            a, b = b, min(a, b) + cost[i]
+        return min(a, b)
+#使用滚动变量节省空间
