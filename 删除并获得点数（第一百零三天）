@@ -1,0 +1,12 @@
+class Solution:
+    def deleteAndEarn(self, nums: list[int]) -> int:
+        n=max(nums)
+        prev1,prev2=0,0
+        sums=[0]*(n+1)
+        for i in nums:
+            sums[i]=sums[i]+i#可以在遍历数组的过程中直接加该元素，不用记录出现次数后再乘下标
+        for i in sums:
+            prev2,prev1=prev1,max(prev1,prev2+i)#打家劫舍问题计算该元素删与不删的最大值，比dp表更节省空间
+        return prev1
+#我的思路是记录到每一个位置的最大点数直到最后得到结果但是问题在于题目要求数值上的相邻，dp表只能看到位置上的相邻
+#因此在创建dp表之前先遍历一遍数组记录每一股元素出现的次数得到要删除该值一共获得的点数，将nums合并为一条数轴上的打家劫舍问题
