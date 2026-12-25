@@ -1,0 +1,23 @@
+class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
+        i=m-1
+        j=n-1
+        k=len(nums1)-1
+        while i>=0 and j>=0:
+            if nums1[i]>=nums2[j]:
+                nums1[k]=nums1[i]
+                i-=1
+                k-=1
+            else:
+                nums1[k]=nums2[j]
+                j-=1
+                k-=1
+        while j>=0:#注意这里只需要单独考虑数组2剩余的情况，因为数组1如果有剩余本身就在数组中不需要再进行转移，如果数组2有剩余就将剩余的所有元素按照顺序移入数组1
+            nums1[k]=nums2[j]
+            k-=1
+            j-=1
+#这道题属于经典双指针比较大小问题，需要注意的是因为0在数组1的后面因此为防止前面的元素被覆盖采用先排大数的方式
+#利用三指针分别将两个数组中较大的数放在最后然后对应指针移动，问题比较简单
