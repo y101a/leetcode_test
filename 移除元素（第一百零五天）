@@ -1,0 +1,17 @@
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        n=len(nums)-1
+        left,right=0,n
+        while left<=right:
+            if nums[left]!=val:
+                left+=1
+            else:
+                if nums[right]!=val:
+                    nums[left],nums[right]=nums[right],nums[left]
+                    right-=1
+                    left+=1
+                else:
+                    right-=1
+        return left#这里返回left是因为在循环的最后left+1后跳出循环，因此可以直接返回
+#思路没有问题，采用双指针将数组前面的val与数组后面的非val进行交换，遍历后数组前面都是非val值，且左指针就是非val的个数
+#检查数组左指针对应的值不是val则跳过是则与右指针的非val元素进行交换，直到左右指针相遇
