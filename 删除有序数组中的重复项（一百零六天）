@@ -1,0 +1,10 @@
+class Solution:
+    def removeDuplicates(self, nums: list[int]) -> int:
+        slow=0
+        for i in nums:
+            if slow==0 or i!=nums[slow-1]:#注意数组的第一个元素默认保存
+                nums[slow]=i
+                slow+=1
+        return slow
+#这道题我的思路有问题，知道利用双指针来调整数组但是习惯性将双指针放在数组两端了，正确做法应该是采用快慢指针
+#慢指针来记录当前要被替换的位置，快指针检查该位置是否需要做替换，如果快指针指向的值与慢指针前一个保存的值不同则说明要更新慢指针
