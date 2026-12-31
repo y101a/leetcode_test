@@ -1,0 +1,11 @@
+class Solution:
+    def removeDuplicates(self, nums: list[int]) -> int:
+        n=len(nums)
+        slow=0
+        for i in nums:
+            if slow<2 or nums[slow-2]!=i:
+                nums[slow]=i
+                slow+=1
+        return slow
+#这道题与上一道删除重复项的原理相同，只是要比较的位置从slow改为slow的前两个位置，如果要替换的前两的位置的数与要替换数相同则说明重复数超过两个进行替换
+#我的想法又复杂了，想着利用计数数组来计算数字的出现次数，因为数字是有序的因此不需要额外计数
