@@ -1,0 +1,30 @@
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        n=len(prices)
+        before,after=0,1
+        res=0
+        while after<n:
+            if prices[before]<prices[after]:
+                res+=prices[after]-prices[before]
+            before+=1#无论前一天价格大或小都要移动
+            after+=1
+        return res
+#这道题可以用动态规划或者贪心解决，贪心的逻辑更简单，可以使用贪心的原因是一天内股票买卖次数不限，并且低点买入高点卖出可以分为多次交易利润的和，总数不变
+#使用动态规划需要定义二维dp，表示第i天有股票或没股票时的利润
+
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        n = len(prices)
+        # dp[i][0]：第 i 天结束时不持股的最大利润
+        # dp[i][1]：第 i 天结束时持股的最大利润
+        dp = [[0, 0] for _ in range(n)]
+        dp[0][0] = 0
+        dp[0][1] = -prices[0]
+
+        for i in range(1, n):
+            # 不持股：昨天就不持股，或昨天持股今天卖出
+            dp[i][0] = max(dp[i - 1][0], dp[i - 1][1] + prices[i])
+            # 持股：昨天就持股，或昨天不持股今天买入
+            dp[i][1] = max(dp[i - 1][1], dp[i - 1][0] - prices[i])
+
+        return dp[n - 1][0]
