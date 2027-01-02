@@ -1,0 +1,15 @@
+class Solution:
+    def hIndex(self, citations: list[int]) -> int:
+        n=len(citations)
+        cnt=[0]*(n+1)#这里只需要n+1个桶，因为超过n的引用次数论文数量一定小于引用次数，因此将所有大于n的论文数量都记录在最后一个桶中
+        for i in citations:
+            cnt[min(i,n)]+=1#注意是i与n的最小值，防止下标越界
+
+        papers=0#记录大于i位置引用次数的论文数量
+        for i in range(n,-1,-1):#注意从n到-1，因为range范围是左闭右开，想遍历到0就要写-1
+            papers+=cnt[i]
+            if papers>=i:
+                return i
+        return 0
+#这道题我的想法是定义桶来记录每个引用次数的论文有多少篇，再通过桶计算h的值，可以优化的点是将桶变为常量
+#通过倒序遍历引用的所有论文，直到记录的论文数大于等于引用次数就得到了h
